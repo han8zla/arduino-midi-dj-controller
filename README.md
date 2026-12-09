@@ -2,10 +2,6 @@
 
 DIY Arduino MIDI controller project archive. This repository preserves the available firmware experiments and documents the surviving hardware photographs.
 
-## Project status
-
-Historical prototype; final firmware and pin-level wiring are not yet verified. The Fritzing Breadboard view will be added after the physical wiring is confirmed. No guessed wiring diagram is included.
-
 ## Contents
 
 - `firmware/` — archived Arduino sketches and experiments
