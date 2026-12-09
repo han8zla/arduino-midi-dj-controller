@@ -1,0 +1,50 @@
+#include <Control_Surface.h> // Include the Control Surface library
+
+// Instantiate a MIDI Interface to use
+HairlessMIDI_Interface midi;
+
+// Instantiate a Transposer that can transpose from one octave down to one
+// octave up
+Transposer<-12, +12> transposer;
+
+// Instantiate a Selector to change the transposition
+IncrementDecrementSelector<transposer.getNumberOfBanks()> selector = {
+  transposer,
+  {10, 11}, // Increment and decrement pins
+  Wrap::Wrap, // Wrap around when reaching the end of the range
+};
+
+// Instantiate some multiplexers
+CD74HC4067 mux0 = {
+  A0, // Input pin
+  {2, 3, 4, 5} // Address pins S0, S1, S2, S3
+},
+mux1 = {
+  A1, // Input pin
+  {2, 3, 4, 5} // Address pins S0, S1, S2, S3
+};
+
+using namespace MIDI_Notes;
+
+// Instantiate a NoteButtons object with 32 buttons
+Bankable::NoteButtons<32> buttons = {
+  transposer, // Bank/Transposer configuration
+  copyAs<Button>(cat(mux0.pins(), mux1.pins())), // Button pins
+  {note(C, 2), CHANNEL_1}, // Base address
+  {1, 0}, // Increment note by 1 semitone, don't increment channel
+};
+
+// 7-bit filtered analog input for velocity control
+FilteredAnalog<7> velocityInput = A2;
+
+// Initialize the Control Surface
+void setup() {
+  Control_Surface.begin();
+}
+
+// Update the Control Surface
+void loop() {
+  if (velocityInput.update())
+    buttons.setVelocity(velocityInput.getValue());
+  Control_Surface.loop();
+}
