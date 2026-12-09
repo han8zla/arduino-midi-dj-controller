@@ -1,0 +1,11 @@
+# Arduino build outputs
+*.hex
+*.elf
+*.eep
+*.map
+build/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
